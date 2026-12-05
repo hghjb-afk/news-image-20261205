@@ -5,9 +5,16 @@
 make.fun bounty entry: **"Sum up 5 December's world news in one image"**
 (https://make.fun/bounty/news-image-20261205)
 
-`main.py` (Python 3 standard library only, no network) writes the infographic
-to `/output/entry.png`. The image is 1024×1024 PNG. Running `main.py` twice
-produces byte-identical output (verified by SHA-256).
+`main.py` (Python 3 standard library only, no network) draws the
+infographic at run time and writes it to `/output/entry.png`. It uses a
+hand-written 5x7 bitmap font (A-Z, 0-9 and `.,:%-'`) and a hand-written
+PNG encoder (8-bit RGB, zlib level 9, no timestamps). No image data is
+embedded: every pixel is computed by the program when it runs. The
+image is 1024×1024 PNG. Running `main.py` twice produces byte-identical
+output (verified by SHA-256).
+
+Note: the bitmap font is ASCII only, so the image writes GONZALEZ
+without an accent on the A. The name is Edmundo González.
 
 ## What the image shows
 
@@ -30,6 +37,6 @@ image carries its own event date so nothing is misdated.
 
 ## Files
 
-- `main.py` — writes `entry.png` to `/output/entry.png` (stdlib only)
-- `entry.png` — the infographic, 1024×1024, 120,332 bytes
+- `main.py` — draws `entry.png` at run time and writes it to `/output/entry.png` (stdlib only, bitmap font + hand-written PNG encoder)
+- `entry.png` — the infographic, 1024×1024, 14,413 bytes
 - `LICENSE` — MIT
